@@ -8,8 +8,11 @@ class Latihan extends CI_Controller
         $this->load->model('latihan_model');
     }
 
+    // Fungsi Select sesuai Contoh 2 Bab 2
     public function index()
     {
+        $query = $this->db->get('namatabel');
+        var_dump($query->result_array());
         $this->load->view('latihan/viewlatihan');
     }
 
