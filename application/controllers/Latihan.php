@@ -91,4 +91,20 @@ class Latihan extends CI_Controller
 
         $this->db->insert('namatabel', $data);
     }
+
+    // Fungsi Update sesuai contoh 2 Bab 2
+    public function edit($id)
+    {
+        $judul = 'Berita Petang';
+        $nama = 'Namaku';
+        $tanggal = date('Y-m-d', strtotime('09-09-2018'));
+        $data = array(
+            'judul' => $judul,
+            'nama' => $nama,
+            'tanggal' => $tanggal,
+        );
+
+        $this->db->where('id', $id);
+        $this->db->update('namatabel', $data);
+    }
 }
