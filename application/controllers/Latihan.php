@@ -79,4 +79,16 @@ class Latihan extends CI_Controller
     {
         echo 'Fungsi kedua';
     }
+
+    // Fungsi Insert sesuai contoh 2 Bab 2
+    public function tambah()
+    {
+        $data = array(
+            'judul' => 'Berita Pagi',
+            'nama' => 'Namamu',
+            'tanggal' => '08-08-2018',
+        );
+
+        $this->db->insert('namatabel', $data);
+    }
 }
