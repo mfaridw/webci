@@ -1,5 +1,5 @@
 <?php
-defined('BASEPATH') OR exit('No direct script access allowed');
+defined('BASEPATH') or exit('No direct script access allowed');
 
 /*
 | -------------------------------------------------------------------------
@@ -52,3 +52,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['default_controller'] = 'welcome';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+$route['berita'] = 'berita';
+$route['berita/(:num)/(:any)'] = 'berita/view/$1';
+
+$route['artikel'] = 'artikel';
+$route['artikel/(:num)/(:any)'] = 'artikel/view/$1';
+
+$route['agenda'] = 'agenda';
+$route['agenda/(:num)/(:any)'] = 'agenda/view/$1';
+
+$route['download'] = 'download';
+
+$route['tampilan'] = 'tampilan';
+$route['term'] = 'tampilan/term';
+$route['privasi'] = 'tampilan/privasi';
+
+$route['default_controller'] = 'tampilan';
