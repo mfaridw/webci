@@ -107,4 +107,11 @@ class Latihan extends CI_Controller
         $this->db->where('id', $id);
         $this->db->update('namatabel', $data);
     }
+
+    // Fungsi Delete sesuai contoh 2 Bab 2
+    public function hapus($id)
+    {
+        $this->db->where('id', $id);
+        $this->db->delete('namatabel');
+    }
 }
