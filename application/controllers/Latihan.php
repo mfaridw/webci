@@ -14,6 +14,65 @@ class Latihan extends CI_Controller
         $query = $this->db->get('namatabel');
         var_dump($query->result_array());
         $this->load->view('latihan/viewlatihan');
+
+        // Tabel 2.1 Penulisan menggunakan query builder
+
+        // SELECT * FROM `namatabel`;
+        $query = $this->db->get('namatabel');
+
+        // SELECT `id`, `judul`, `tanggal` FROM `namatabel`;
+        $this->db->select('id, judul, tanggal');
+        $query = $this->db->get('namatabel');
+        var_dump($query->result_array());
+
+        // SELECT `id`, `judul`, `tanggal` FROM `namatabel`;
+        $this->db->select('id, judul, tanggal');
+        $this->db->from('namatabel');
+        $query = $this->db->get();
+        var_dump($query->result_array());
+
+        // SELECT * FROM `namatabel` JOIN user ON `user`.`id` = `namatabel`.`id`
+        $this->db->select('*');
+        $this->db->from('namatabel');
+        $this->db->join('user', 'user.id = namatabel.id');
+        $query = $this->db->get();
+        var_dump($query->result_array());
+
+        // WHERE `judul` LIKE '%abc%' ESCAPE '!';
+        $this->db->like('judul', 'abc');
+
+        // WHERE `judul` LIKE '%abc%' AND `body` LIKE '%abc%' ESCAPE '!';
+        $this->db->like('judul', 'abc');
+        $this->db->like('body', 'abc');
+
+        // WHERE `judul` LIKE '%abc%' OR `body` LIKE '%abc%' ESCAPE '!';
+        $this->db->like('judul', 'abc');
+        $this->db->or_like('judul', 'abc');
+
+        // WHERE `judul` NOT LIKE '%abc%' ESCAPE '!';
+        $this->db->not_like('judul', 'abc');
+
+        // WHERE `judul` LIKE '%abc%' OR `body` NOT LIKE '%abc%' ESCAPE '!';
+        $this->db->like('judul', 'abc');
+        $this->db->or_not_like('body', 'abc');
+
+        // GROUP BY `judul`;
+        $this->db->group_by('judul');
+
+        // GROUP BY `judul`, tanggal;
+        $this->db->group_by(array('judul', 'tanggal'));
+
+        // ORDER BY `judul` DESC;
+        $this->db->order_by('judul', 'DESC');
+
+        // ORDER BY `judul` DESC, `nama` ASC;
+        $this->db->order_by('judul DESC, nama ASC');
+
+        // ORDER BY RAND();
+        $this->db->order_by('judul', 'RANDOM');
+
+        // LIMIT 50;
+        $this->db->limit(50);
     }
 
     public function kedua()
